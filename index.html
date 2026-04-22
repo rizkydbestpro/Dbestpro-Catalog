@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Catalog - Rizky Dbestpro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .station-btn {
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+        }
+        .station-btn.active {
+            background-color: #10b981 !important; /* Green color from example */
+            color: white !important;
+            border-color: #10b981 !important;
+        }
+        .property-card {
+            transition: transform 0.2s;
+        }
+        .property-card:hover {
+            transform: translateY(-5px);
+        }
+        .search-bar {
+            background-color: #e5e7eb;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="max-w-4xl mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="mb-8 border-b-4 border-gray-300 pb-4">
+            <h1 class="text-4xl font-extrabold text-gray-500 tracking-wider uppercase mb-1">PROPERTY CATALOG</h1>
+        </header>
+
+        <div class="mb-8">
+            <h2 class="text-4xl font-bold text-blue-600 mb-1">Rizky dbestpro</h2>
+            <p class="text-gray-500 font-semibold tracking-wide border-b-2 border-gray-100 pb-2 inline-block uppercase text-sm">
+                PROPERTY SPECIALIST • KRL & MULTI-TOLL EXPERT
+            </p>
+        </div>
+
+        <!-- Search Bar (UI Mockup) -->
+        <div class="relative mb-8">
+            <div class="search-bar flex items-center px-6 py-3">
+                <i class="fas fa-search text-gray-400 mr-3"></i>
+                <input type="text" placeholder="Cari Perumahan ..." class="bg-transparent border-none focus:ring-0 w-full text-gray-600 outline-none">
+            </div>
+        </div>
+
+        <!-- Section KRL -->
+        <div class="flex items-center gap-3 mb-6">
+            <i class="fas fa-train text-blue-900 text-2xl"></i>
+            <h3 class="text-blue-900 font-bold border-b-2 border-blue-900 tracking-widest uppercase">AKSES STASIUN KRL</h3>
+        </div>
+
+        <!-- Station Filters -->
+        <div id="station-filters" class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-12">
+            <!-- Buttons generated via JS -->
+        </div>
+
+        <!-- Property Grid -->
+        <div id="property-list" class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <!-- Property cards generated via JS -->
+        </div>
+        
+        <!-- Footer Contact -->
+        <footer class="text-center py-10 border-t border-gray-200">
+            <p class="text-gray-400 text-sm mb-2">© 2024 Rizky dbestpro Property Catalog</p>
+            <div class="flex justify-center gap-6 text-gray-400">
+                <a href="#" class="hover:text-blue-600"><i class="fab fa-youtube text-xl"></i></a>
+                <a href="#" class="hover:text-pink-600"><i class="fab fa-tiktok text-xl"></i></a>
+                <a href="https://wa.me/6281586713102" class="hover:text-green-600"><i class="fab fa-whatsapp text-xl"></i></a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const waNumber = "6281586713102";
+        const properties = [
+            { id: 1, name: "South Serpong Residence", station: "Sudimara", price: "1.3 Milyar", status: "Ready Stock", tiktok: "https://vt.tiktok.com/ZS982M7oS/", youtube: "https://youtube.com/@rizky.dbestpro?si=Qin4C9RyZ-Sr50sP", color: "#1e3a8a" },
+            { id: 2, name: "Mula Sudimara", station: "Sudimara", price: "693 Juta", status: "Indent", tiktok: "https://vt.tiktok.com/ZS982gFKm/", youtube: "https://youtube.com/@rizky.dbestpro?si=Qin4C9RyZ-Sr50sP", color: "#f97316" },
+            { id: 3, name: "Wangsa Serpong", station: "Rawa Buntu", price: "1.3 Milyar", status: "Ready", tiktok: "https://vt.tiktok.com/ZS98jMRbw/", youtube: "https://youtu.be/vAkVdu2yOX4?si=LLTV4ukHuibR7TS8", color: "#4b5563" },
+            { id: 4, name: "Serpong Jaya", station: "Rawa Buntu", price: "980 Juta", status: "Indent", tiktok: "https://vt.tiktok.com/ZS982KbGr/", youtube: "https://youtube.com/@rizky.dbestpro?si=Qin4C9RyZ-Sr50sP", color: "#ef4444" },
+            { id: 5, name: "Serpong Village One", station: "Rawa Buntu", price: "700 Juta", status: "Ready", tiktok: "https://vt.tiktok.com/ZS98jYfRH/", youtube: "https://youtube.com/@rizky.dbestpro?si=Qin4C9RyZ-Sr50sP", color: "#10b981" },
+            { id: 6, name: "Vireya BSD", station: "BSD City", price: "1.2 Milyar", status: "Indent", tiktok: "https://www.tiktok.com/@dbestpropertii", youtube: "https://youtube.com/@rizky.dbestpro?si=Qin4C9RyZ-Sr50sP", color: "#3b82f6" },
+            { id: 7, name: "EONA BSD", station: "BSD City", price: "4 Milyar", status: "Ready", tiktok: "https://www.tiktok.com/@dbestpropertii", youtube: "https://youtube.com/@rizky.dbestpro?si=Qin4C9RyZ-Sr50sP", color: "#8b5cf6" },
+            { id: 8, name: "IZZY BSD", station: "BSD City", price: "1.2 Milyar", status: "Indent", tiktok: "https://www.tiktok.com/@dbestpropertii", youtube: "https://youtube.com/@rizky.dbestpro?si=Qin4C9RyZ-Sr50sP", color: "#f43f5e" },
+            { id: 9, name: "Citra Garden Serpong", station: "Cisauk", price: "1 Milyar", status: "Ready", tiktok: "https://www.tiktok.com/@dbestpropertii", youtube: "https://youtube.com/@rizky.dbestpro?si=Qin4C9RyZ-Sr50sP", color: "#d97706" },
+            { id: 10, name: "Serpong Garden 3", station: "Cisauk", price: "800 Juta", status: "Ready", tiktok: "https://www.tiktok.com/@dbestpropertii", youtube: "https://youtube.com/@rizky.dbestpro?si=Qin4C9RyZ-Sr50sP", color: "#0d9488" },
+            { id: 11, name: "Naira Residence 2", station: "Cisauk", price: "1 Milyar", status: "Ready", tiktok: "https://www.tiktok.com/@dbestpropertii", youtube: "https://youtube.com/@rizky.dbestpro?si=Qin4C9RyZ-Sr50sP", color: "#2563eb" },
+            { id: 12, name: "Giantara Serpong City", station: "Cicayur", price: "2 Milyar", status: "Ready", tiktok: "https://www.tiktok.com/@dbestpropertii", youtube: "https://youtube.com/@rizky.dbestpro?si=Qin4C9RyZ-Sr50sP", color: "#7c3aed" },
+            { id: 13, name: "Hiera BSD", station: "Jatake", price: "5 Milyar", status: "Ready", tiktok: "https://www.tiktok.com/@dbestpropertii", youtube: "https://youtube.com/@rizky.dbestpro?si=Qin4C9RyZ-Sr50sP", color: "#be185d" },
+            { id: 14, name: "The Shizen", station: "Parung Panjang", price: "250 Juta", status: "Indent", tiktok: "https://www.tiktok.com/@dbestpropertii", youtube: "https://youtube.com/@rizky.dbestpro?si=Qin4C9RyZ-Sr50sP", color: "#0369a1" },
+            { id: 15, name: "Amara Village", station: "Parung Panjang", price: "400 Juta", status: "Ready", tiktok: "https://www.tiktok.com/@dbestpropertii", youtube: "https://youtube.com/@rizky.dbestpro?si=Qin4C9RyZ-Sr50sP", color: "#15803d" },
+            { id: 16, name: "DeLora", station: "Parung Panjang", price: "600 Juta", status: "Ready", tiktok: "https://www.tiktok.com/@dbestpropertii", youtube: "https://youtube.com/@rizky.dbestpro?si=Qin4C9RyZ-Sr50sP", color: "#4338ca" },
+            { id: 17, name: "Serpong Garden Village", station: "Parung Panjang", price: "500 Juta", status: "Ready", tiktok: "https://www.tiktok.com/@dbestpropertii", youtube: "https://youtube.com/@rizky.dbestpro?si=Qin4C9RyZ-Sr50sP", color: "#9a3412" },
+            { id: 18, name: "Araya Hill", station: "Parung Panjang", price: "400 Juta", status: "Ready", tiktok: "https://www.tiktok.com/@dbestpropertii", youtube: "https://youtube.com/@rizky.dbestpro?si=Qin4C9RyZ-Sr50sP", color: "#374151" },
+            { id: 19, name: "Millenium City", station: "Parung Panjang", price: "700 Juta", status: "Ready", tiktok: "https://www.tiktok.com/@dbestpropertii", youtube: "https://youtube.com/@rizky.dbestpro?si=Qin4C9RyZ-Sr50sP", color: "#b91c1c" },
+            { id: 20, name: "Parayasa", station: "Cilejit", price: "500 Juta", status: "Indent", tiktok: "https://www.tiktok.com/@dbestpropertii", youtube: "https://youtube.com/@rizky.dbestpro?si=Qin4C9RyZ-Sr50sP", color: "#1d4ed8" },
+            { id: 21, name: "Kamaya Hill", station: "Cilejit", price: "400 Juta", status: "Indent", tiktok: "https://www.tiktok.com/@dbestpropertii", youtube: "https://youtube.com/@rizky.dbestpro?si=Qin4C9RyZ-Sr50sP", color: "#a21caf" },
+            { id: 22, name: "Maestria", station: "Cilejit", price: "450 Juta", status: "Indent", tiktok: "https://www.tiktok.com/@dbestpropertii", youtube: "https://youtube.com/@rizky.dbestpro?si=Qin4C9RyZ-Sr50sP", color: "#0e7490" },
+            { id: 23, name: "Daru Capital", station: "Daru", price: "300 Juta", status: "Indent", tiktok: "https://www.tiktok.com/@dbestpropertii", youtube: "https://youtube.com/@rizky.dbestpro?si=Qin4C9RyZ-Sr50sP", color: "#4d7c0f" },
+            { id: 24, name: "Tenjo City Metropolis", station: "Tenjo", price: "300 Juta", status: "Indent", tiktok: "https://www.tiktok.com/@dbestpropertii", youtube: "https://youtube.com/@rizky.dbestpro?si=Qin4C9RyZ-Sr50sP", color: "#c2410c" },
+            { id: 25, name: "Kota Podomoro Tenjo", station: "Tigaraksa", price: "300 Juta", status: "Indent", tiktok: "https://www.tiktok.com/@dbestpropertii", youtube: "https://youtube.com/@rizky.dbestpro?si=Qin4C9RyZ-Sr50sP", color: "#334155" },
+            { id: 26, name: "Permata Mutiara Maja", station: "Maja", price: "166 Juta", status: "Ready", tiktok: "https://vt.tiktok.com/ZS98M2NUj/", youtube: "https://youtube.com/@rizky.dbestpro?si=Qin4C9RyZ-Sr50sP", color: "#065f46" }
+        ];
+
+        const stations = [
+            "Tanah Abang", "Palmerah", "Kebayoran", "Pondok Kranji",
+            "Sudimara", "Rawa Buntu", "BSD City", "Cisauk",
+            "Cicayur", "Jatake", "Parung Panjang", "Cilejit",
+            "Daru", "Tenjo", "Tigaraksa", "Maja"
+        ];
+
+        let currentStation = "Sudimara";
+
+        function renderStations() {
+            const container = document.getElementById('station-filters');
+            container.innerHTML = '';
+            stations.forEach(station => {
+                const btn = document.createElement('button');
+                btn.className = `station-btn border border-gray-200 py-2 px-1 rounded-lg font-bold text-center bg-white shadow-sm ${currentStation === station ? 'active' : 'text-red-600'}`;
+                btn.textContent = station;
+                btn.onclick = () => {
+                    currentStation = station;
+                    renderStations();
+                    renderProperties();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function getWALink(propName, type) {
+            const message = `Halo Rizky, saya tertarik dengan unit *${propName}* (${type}). Boleh minta info Price List & Ebrosur nya?`;
+            return `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+        }
+
+        function renderProperties() {
+            const container = document.getElementById('property-list');
+            container.innerHTML = '';
+            
+            const filtered = properties.filter(p => p.station === currentStation);
+            
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="col-span-full text-center py-20 text-gray-400 italic">Belum ada listing produk di lokasi ini.</div>';
+                return;
+            }
+
+            filtered.forEach(p => {
+                const card = document.createElement('div');
+                card.className = "property-card bg-white rounded-xl p-6 shadow-lg border border-gray-100 flex flex-col items-center text-center";
+                
+                card.innerHTML = `
+                    <div class="mb-4 text-4xl" style="color: ${p.color}">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-blue-900 mb-1 uppercase tracking-tight">${p.name}</h4>
+                    <p class="text-red-600 font-bold text-lg mb-4">Rp. ${p.price}</p>
+                    
+                    <div class="w-full space-y-2">
+                        <div class="bg-gray-100 py-3 rounded-full font-bold uppercase text-xs tracking-widest text-gray-600 mb-4">
+                            ${p.status}
+                        </div>
+                        
+                        <a href="${p.tiktok}" target="_blank" class="block bg-gray-100 hover:bg-gray-200 py-3 rounded-full text-sm font-semibold transition">
+                            Review TikTok Promo
+                        </a>
+                        
+                        <a href="${p.youtube}" target="_blank" class="block bg-gray-100 hover:bg-gray-200 py-3 rounded-full text-sm font-semibold transition">
+                            Full Review YouTube
+                        </a>
+                        
+                        <a href="${getWALink(p.name, 'Price List')}" target="_blank" class="block bg-gray-100 hover:bg-gray-200 py-3 rounded-full text-sm font-semibold transition">
+                            Price List & Ebrosur
+                        </a>
+                        
+                        <a href="${getWALink(p.name, 'Detail')}" target="_blank" class="block pt-2 text-xs font-bold text-gray-500 uppercase flex items-center justify-center gap-2">
+                            LIHAT DETAIL <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Initialize
+        window.onload = () => {
+            renderStations();
+            renderProperties();
+        };
+    </script>
+</body>
+</html>
